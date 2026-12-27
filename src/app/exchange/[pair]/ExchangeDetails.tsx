@@ -3,16 +3,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { coin } from "@/lib/coins";
-import { FEE, LOCK_MINUTES, eta } from "@/lib/quote";
+import { LOCK_MINUTES, eta } from "@/lib/quote";
 import { amt, usd } from "@/lib/format";
 import { ADDR_HINT, validAddress } from "@/lib/validate";
 import { newId, saveOrder } from "@/lib/orders";
 import { exchangeHref, nice, useSwap, type SwapInit } from "@/lib/useSwap";
-import type { RateMode } from "@/lib/types";
 import { CoinIcon, Icon } from "@/components/Brand";
 import { AddrField, AmountRow, FlipBtn, ModeToggle, SwapPicker, netTag } from "@/components/SwapParts";
-
-const pctStr = (m: RateMode) => (FEE[m] * 100).toFixed(1).replace(".0", "") + "%";
 
 export default function ExchangeDetails({ init }: { init: SwapInit }) {
   const s = useSwap(init);
@@ -157,10 +154,6 @@ export default function ExchangeDetails({ init }: { init: SwapInit }) {
 
         <dl className="fees">
           <div>
-            <dt>Exchange fee {pctStr(s.mode)}</dt>
-            <dd>{q.serviceUsd > 0 ? `${amt(q.serviceUsd / pt)} ${s.to}` : "—"}</dd>
-          </div>
-          <div>
             <dt>Network fee</dt>
             <dd>
               {amt(tNet.feeUsd / pt)} {s.to} <small>({usd(tNet.feeUsd)})</small>
@@ -210,14 +203,14 @@ export default function ExchangeDetails({ init }: { init: SwapInit }) {
                   <span>
                     <Icon name={m === "fixed" ? "lock" : "unlock"} size={14} /> {m === "fixed" ? "Fixed" : "Float"}
                   </span>
-                  <em>{pctStr(m)}</em>
+                  <em>{m === "fixed" ? "Guaranteed" : "Best rate"}</em>
                 </span>
                 <span className="cmp-out">
                   <CoinIcon sym={s.to} size={18} />
                   {m === "float" ? "~" : ""}
                   {o.out > 0 ? amt(o.out) : "—"} <small>{s.to}</small>
                 </span>
-                <span className="cmp-note">{m === "fixed" ? `Guaranteed · ${LOCK_MINUTES} min lock` : "Lowest fee · follows the market"}</span>
+                <span className="cmp-note">{m === "fixed" ? `Guaranteed · ${LOCK_MINUTES} min lock` : "Follows the market"}</span>
               </button>
             );
           })}

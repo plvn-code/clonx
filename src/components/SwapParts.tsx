@@ -70,9 +70,9 @@ export function ModeToggle({ mode, onChange, info }: { mode: RateMode; onChange:
           </button>
           {tip && (
             <span className="mode-tip" role="tooltip">
-              <b>Float · 1%</b> — rate is set when your deposit confirms; the payout can move a little.
+              <b>Float</b> — best rate; it is set when your deposit confirms, so the payout can move a little.
               <br />
-              <b>Fixed · 1.5%</b> — exact payout, locked for {LOCK_MINUTES} min. Send the exact amount.
+              <b>Fixed</b> — exact payout, locked for {LOCK_MINUTES} min. Send the exact amount.
             </span>
           )}
         </span>

@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = { title: "Support", description: "Get help with a clonx swap — Telegram and email support, order tracking and common fixes." };
 
 const ISSUES = [
-  { q: "My deposit isn’t showing yet", a: "Deposits appear once the network sees them and move to Confirming. Bitcoin can take 10–30 minutes per confirmation during busy hours. If it’s been over an hour, send us your order ID and the transaction hash." },
+  { q: "My deposit isn’t showing yet", a: "Deposits appear once the network sees them and move to Confirming. Bitcoin can take a few extra minutes during busy hours. If it’s been over 30 minutes, send us your order ID and the transaction hash." },
   { q: "I sent on the wrong network", a: "Don’t send again. Write to support with the order ID, the network you used and the transaction hash. Recovery is often possible for EVM networks, but not always." },
   { q: "I forgot the memo / destination tag", a: "Contact support with your order ID and transaction hash. We can usually match the deposit manually." },
   { q: "My fixed rate expired", a: "A deposit that arrives after the 15-minute lock is swapped at the current floating rate, or refunded to your refund address if you ask before it’s processed." },

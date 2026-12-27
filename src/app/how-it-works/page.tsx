@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "How it works", description: "How an 
 
 const STEPS = [
   { i: "coins" as const, t: "Pick a pair", d: "Choose the coin you send and the coin you get, plus the network for each. Any listed coin swaps to any other." },
-  { i: "lock" as const, t: "Choose fixed or float", d: "Float takes our flat 1% and follows the market until your deposit confirms. Fixed locks the exact payout for 15 minutes at 1.5%." },
+  { i: "lock" as const, t: "Choose fixed or float", d: "Float follows the market until your deposit confirms and gives the best rate. Fixed locks the exact payout for 15 minutes." },
   { i: "paste" as const, t: "Paste your address", d: "Enter where your new coins should land. Add a memo or tag if your wallet needs one, and a refund address for fixed-rate swaps." },
   { i: "bolt" as const, t: "Send the deposit", d: "Send the exact amount to the one-time address on your order page. Confirmations are tracked automatically." },
   { i: "check" as const, t: "Receive your coins", d: "We swap at the rate you chose and send the payout straight to your address. Then burn the receipt if you like." },
@@ -27,7 +27,7 @@ export default function Page() {
       <header className="page-head" data-reveal>
         <span className="eyebrow">How it works</span>
         <h1 className="page-title">From one coin to another in five steps</h1>
-        <p className="lead">No account, no paperwork. Most swaps finish in 5–30 minutes.</p>
+        <p className="lead">No account, no paperwork. Most swaps finish in 2–15 minutes.</p>
       </header>
 
       <ol className="hw-steps">
@@ -83,10 +83,10 @@ export default function Page() {
               <div className="ff-card-head">
                 <Icon name="unlock" />
                 <h3>Float</h3>
-                <span className="ff-fee">1%</span>
+                <span className="ff-fee">Best rate</span>
               </div>
               <ul>
-                <li><Icon name="check" size={15} /> Lowest fee — just our flat 1%</li>
+                <li><Icon name="check" size={15} /> The best rate we can offer</li>
                 <li><Icon name="check" size={15} /> Rate is taken when your deposit confirms</li>
                 <li><Icon name="check" size={15} /> Payout can move slightly, up or down</li>
                 <li><Icon name="check" size={15} /> Refund address optional</li>
@@ -97,12 +97,12 @@ export default function Page() {
               <div className="ff-card-head">
                 <Icon name="lock" />
                 <h3>Fixed</h3>
-                <span className="ff-fee">1.5%</span>
+                <span className="ff-fee">Guaranteed</span>
               </div>
               <ul>
                 <li><Icon name="check" size={15} /> The payout you see is the payout you get</li>
                 <li><Icon name="check" size={15} /> Locked for {LOCK_MINUTES} minutes after you create the order</li>
-                <li><Icon name="check" size={15} /> +0.5% covers the price risk we take on</li>
+                <li><Icon name="check" size={15} /> We take the price risk, not you</li>
                 <li><Icon name="check" size={15} /> Refund address required</li>
               </ul>
               <p className="ff-best">Best for volatile coins or an exact amount.</p>

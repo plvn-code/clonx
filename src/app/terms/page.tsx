@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Legal from "@/components/Legal";
-import { FEE, LOCK_MINUTES, MAX_SWAP_USD, MIN_SWAP_USD } from "@/lib/quote";
+import { LOCK_MINUTES, MAX_SWAP_USD, MIN_SWAP_USD } from "@/lib/quote";
 
 export const metadata: Metadata = { title: "Terms" };
 
@@ -10,7 +10,7 @@ export default function Page() {
       <h2>1. The service</h2>
       <p>clonx exchanges one cryptocurrency for another. We do not accept or pay out fiat money, bank cards, bank transfers or cash.</p>
       <h2>2. Fees</h2>
-      <p>Floating-rate swaps carry a {FEE.float * 100}% service fee; fixed-rate swaps carry {FEE.fixed * 100}%. The blockchain fee for sending your payout is shown before you confirm. Both are already included in the amount you receive.</p>
+      <p>Our service fee is built into the exchange rate shown before you confirm; a fixed rate includes a small premium for locking the price. The blockchain fee for sending your payout is shown separately. Both are already reflected in the amount you receive — there are no hidden charges.</p>
       <h2>3. Rates</h2>
       <p>A floating rate is set when your deposit receives the required confirmations, so the final amount may differ from the estimate. A fixed rate is guaranteed for {LOCK_MINUTES} minutes from order creation for the exact quoted amount only. A different amount, or a deposit after the window, is processed at the floating rate at that moment or refunded.</p>
       <h2>4. Limits</h2>

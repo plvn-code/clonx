@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { coin, network } from "@/lib/coins";
 import { burnOrder, getOrder, type Order } from "@/lib/orders";
 import { depositAddress } from "@/lib/deposit";
-import { FEE } from "@/lib/quote";
 import { amt } from "@/lib/format";
 import { SITE } from "@/lib/site";
 import { CoinIcon, Icon } from "@/components/Brand";
@@ -155,7 +154,7 @@ export default function OrderView({ id }: { id: string }) {
           </div>
           <dl className="order-dl">
             <div><dt>Rate</dt><dd>1 {order.from} {fixed ? "=" : "≈"} {amt(order.rate)} {order.to}</dd></div>
-            <div><dt>Type</dt><dd>{fixed ? "Fixed" : "Float"} · {(FEE[order.mode] * 100).toFixed(1).replace(".0", "")}% fee</dd></div>
+            <div><dt>Type</dt><dd>{fixed ? "Fixed rate" : "Floating rate"}</dd></div>
             <div><dt>Payout network</dt><dd>{tn.name}</dd></div>
             {order.memo && <div><dt>{tn.memo}</dt><dd className="mono">{order.memo}</dd></div>}
             <div className="wide"><dt>Recipient</dt><dd className="mono brk">{order.address}</dd></div>

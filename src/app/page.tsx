@@ -2,6 +2,7 @@ import Link from "next/link";
 import SwapCard from "@/components/SwapCard";
 import RotWord from "@/components/RotWord";
 import Reviews from "@/components/Reviews";
+import Showcase from "@/components/Showcase";
 import { Ticker } from "@/components/Market";
 import { Icon, PairIcons } from "@/components/Brand";
 import { COINS, coin, network } from "@/lib/coins";
@@ -37,15 +38,15 @@ export default function Home() {
               without a trace
             </h1>
             <p className="lead" data-reveal>
-              Anonymous crypto-to-crypto exchange. No account, no email, no ID — {COINS.length}+ coins, fixed or floating rate, from 1%.
+              Anonymous crypto-to-crypto exchange. No account, no email, no ID — {COINS.length}+ coins, fixed or floating rate, done in minutes.
             </p>
             <ul className="hero-facts" data-reveal>
               <li>
-                <b>1%</b>
-                <span>flat fee</span>
+                <b>{COINS.length}+</b>
+                <span>coins</span>
               </li>
               <li>
-                <b>5–30</b>
+                <b>2–15</b>
                 <span>min per swap</span>
               </li>
               <li>
@@ -78,7 +79,7 @@ export default function Home() {
         <div className="wrap feats">
           {[
             { i: "eye-off" as const, t: "No KYC. Ever.", d: "No sign-up, no email, no selfies. A swap needs two addresses — that's all we ever see." },
-            { i: "lock" as const, t: "Fixed or float", d: "Float for the lowest 1% fee, or lock the exact payout for 15 minutes at 1.5%." },
+            { i: "lock" as const, t: "Fixed or float", d: "Float for the best rate, or lock the exact payout for 15 minutes — you choose before you send." },
             { i: "shield" as const, t: "Privacy coins first", d: "Monero, Zcash and Dash are first-class. Route through XMR to break the on-chain trail." },
           ].map((f, k) => (
             <div key={f.t} className="feat spot" data-reveal style={{ ["--d" as string]: `${k * 80}ms` }}>
@@ -161,6 +162,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Showcase />
     </>
   );
 }

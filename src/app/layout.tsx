@@ -15,8 +15,8 @@ const mono = localFont({ src: "../fonts/jetbrains-mono-latin.woff2", weight: "40
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: "clonx — anonymous crypto swap, no KYC", template: "%s · clonx" },
-  description: "Swap crypto to crypto anonymously. No sign-up, no KYC, no fiat. Fixed or floating rate, flat 1% fee, 30+ coins including Monero.",
-  openGraph: { title: "clonx — anonymous crypto swap", description: "Crypto-to-crypto only. No account, no KYC, flat 1% fee.", type: "website" },
+  description: "Swap crypto to crypto anonymously. No sign-up, no KYC, no fiat. Fixed or floating rate, swaps in 2–15 minutes, 30+ coins including Monero.",
+  openGraph: { title: "clonx — anonymous crypto swap", description: "Crypto-to-crypto only. No account, no KYC, swaps in 2–15 minutes.", type: "website" },
 };
 
 export const viewport: Viewport = { themeColor: "#09090b", width: "device-width", initialScale: 1 };

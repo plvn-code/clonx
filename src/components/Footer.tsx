@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="wrap ftr-in">
         <div className="ftr-brand">
           <Logo />
-          <p>Anonymous crypto-to-crypto exchange. No accounts, no KYC, no fiat — coins in, coins out, from 1%.</p>
+          <p>Anonymous crypto-to-crypto exchange. No accounts, no KYC, no fiat — coins in, coins out, in minutes.</p>
           <a className="ftr-tg" href={SITE.telegram} target="_blank" rel="noopener noreferrer">
             <Icon name="tg" size={16} /> {SITE.telegramHandle}
           </a>

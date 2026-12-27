@@ -15,7 +15,7 @@ function parsePair(pair: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = parsePair((await params).pair);
   if (!p) return {};
-  return { title: `Exchange ${p.a} to ${p.b}`, description: `Swap ${p.a} to ${p.b} anonymously — no account, no KYC, fixed or floating rate from 1%.` };
+  return { title: `Exchange ${p.a} to ${p.b}`, description: `Swap ${p.a} to ${p.b} anonymously — no account, no KYC, fixed or floating rate, done in 2–15 minutes.` };
 }
 
 export default async function Page({ params, searchParams }: Props) {

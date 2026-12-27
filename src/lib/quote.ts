@@ -61,8 +61,11 @@ export function quote(r: Rates, from: string, to: string, toNet: Network, value:
   return { ...q, ok: true };
 }
 
-/** Typical time to finish, minutes, from the confirmations both sides need. */
+/** Networks whose deposits need noticeably longer to confirm. */
+const SLOW = new Set(["btc", "ltc", "bch", "doge", "zec", "dash", "xmr", "etc", "ada"]);
+
+/** Typical time to finish — driven by how fast the deposit network confirms. */
 export function eta(fromNet: Network, toNet: Network): string {
-  const slow = Math.max(fromNet.confirms >= 6 ? 20 : 5, toNet.confirms >= 6 ? 10 : 3);
-  return `${Math.max(5, slow - 5)}–${slow + 10} min`;
+  void toNet;
+  return SLOW.has(fromNet.id) ? "5–15 min" : "2–5 min";
 }

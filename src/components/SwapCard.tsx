@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { coin } from "@/lib/coins";
-import { FEE } from "@/lib/quote";
 import { amt } from "@/lib/format";
 import { useAge } from "@/lib/useRates";
 import { exchangeHref, useSwap } from "@/lib/useSwap";
@@ -24,7 +23,6 @@ export default function SwapCard() {
     router.push(exchangeHref({ from: s.from, to: s.to, fromNet: s.fromNet, toNet: s.toNet, mode: s.mode, amount: s.sendStr }));
   };
 
-  const fee = (FEE[s.mode] * 100).toFixed(1).replace(".0", "");
   const rangeBad = q.error === "min" || q.error === "max";
 
   return (
@@ -62,7 +60,7 @@ export default function SwapCard() {
           1 {s.from} {s.mode === "fixed" ? "=" : "≈"} {q.rate > 0 ? amt(q.rate) : "—"} {s.to}
         </span>
         <span className="xcard-chips">
-          <em className="chip-s">{fee}% fee</em>
+          <em className="chip-s">{s.mode === "fixed" ? "locked rate" : "best rate"}</em>
           {coin(s.to).privacy && s.to === "XMR" && (
             <em className="chip-s priv">
               <Icon name="eye-off" size={12} /> private payout
