@@ -145,7 +145,7 @@ export default function Home() {
             {[
               { href: "/how-it-works", i: "list" as const, t: "How it works", d: "Four steps, statuses, fixed vs float explained." },
               { href: "/coins", i: "coins" as const, t: "Coins", d: `${COINS.length} coins and tokens with live prices.` },
-              { href: "/faq", i: "book" as const, t: "FAQ", d: "Fees, limits, refunds and privacy." },
+              { href: "/about", i: "ghost" as const, t: "About us", d: "Who we are and what we stand for." },
               { href: "/support", i: "headset" as const, t: "Support", d: "Telegram and email, 24/7." },
             ].map((e, k) => (
               <Link key={e.href} href={e.href} className="ex-card spot" data-reveal style={{ ["--d" as string]: `${k * 70}ms` }}>
