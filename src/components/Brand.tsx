@@ -1,13 +1,27 @@
 import { coin } from "@/lib/coins";
 
-/** Wordmark: "clonx" with a tiny four-point star over the x. */
+const GHOST = "M655 160C470 160 345 300 330 470C315 640 290 800 240 880C210 930 205 990 250 1015C300 1040 350 1010 380 985C420 955 470 960 500 990C560 1050 600 1080 655 1080C710 1080 750 1050 810 990C840 960 890 955 930 985C960 1010 1010 1040 1055 1015C1095 993 1090 930 1062 876C1015 795 990 640 976 470C962 300 840 160 655 160Z M588 505a53 57 0 1 0-106 0a53 57 0 1 0 106 0ZM823 505a53 57 0 1 0-106 0a53 57 0 1 0 106 0Z";
+
+/** Ghost mark (eyes are cut-outs, so the background shows through). */
+export function GhostMark({ size = 30 }: { size?: number }) {
+  return (
+    <svg className="ghost" width={size} height={size * 1.03} viewBox="200 140 910 950" aria-hidden>
+      <path fill="currentColor" fillRule="evenodd" d={GHOST} />
+    </svg>
+  );
+}
+
+/** Ghost + "clonx" wordmark with a tiny star over the x. */
 export function Logo() {
   return (
-    <span className="logo">
-      clon<span className="logo-x">x</span>
-      <svg className="logo-star" width="10" height="10" viewBox="0 0 10 10" aria-hidden>
-        <path d="M5 0c.4 2.6 1.4 3.6 5 5-3.6 1.4-4.6 2.4-5 5-.4-2.6-1.4-3.6-5-5 3.6-1.4 4.6-2.4 5-5Z" />
-      </svg>
+    <span className="logo-wrap">
+      <GhostMark />
+      <span className="logo">
+        clon<span className="logo-x">x</span>
+        <svg className="logo-star" width="10" height="10" viewBox="0 0 10 10" aria-hidden>
+          <path d="M5 0c.4 2.6 1.4 3.6 5 5-3.6 1.4-4.6 2.4-5 5-.4-2.6-1.4-3.6-5-5 3.6-1.4 4.6-2.4 5-5Z" />
+        </svg>
+      </span>
     </span>
   );
 }

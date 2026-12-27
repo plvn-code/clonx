@@ -333,6 +333,41 @@ em.down {
 }
 
 /* ---------- logo ---------- */
+.logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.ghost {
+  flex: none;
+  color: #fff;
+  animation: ghostFloat 3.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.hdr-logo:hover .ghost {
+  animation: ghostWiggle 0.6s var(--ease);
+}
+@keyframes ghostFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+@keyframes ghostWiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(-10deg) translateY(-2px);
+  }
+  65% {
+    transform: rotate(7deg);
+  }
+}
 .logo {
   position: relative;
   display: inline-flex;
@@ -3078,6 +3113,10 @@ a.sup-card:hover .sup-go {
   }
   .logo {
     font-size: 25px;
+  }
+  .ghost {
+    width: 27px;
+    height: 28px;
   }
   .hero h1 {
     font-size: 38px;
