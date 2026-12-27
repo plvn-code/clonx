@@ -35,7 +35,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="wrap ftr-base">
-        <span>© {new Date().getFullYear()} clonx</span>
+        <span>© {new Date().getFullYear()} clonx. All Rights Reserved.</span>
         <span>Crypto only — no cards, no banks, no cash.</span>
       </div>
     </footer>
