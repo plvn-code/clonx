@@ -2,7 +2,7 @@
 
 Brief (2026-12-27): crypto→crypto swaps only (no fiat, cards, cash), 1% fee, anonymity/privacy angle, **site copy English only** (talk to the user in Russian). Fixed / floating rate. Mobile-first exchange panel.
 
-**v2 (same day, user feedback):** must NOT look like a swapzone clone. Exchange panel + flow modelled on **swapuz.com** (card "Exchange" with Fixed/Float → /exchange/A-B "1/3 Exchange details" → order "2/3 deposit / 3/3 receive"). Font **Google Sans** (as swapuz, self-hosted `src/fonts/google-sans-latin.woff2`, OFL). Near-black (#09090b) + violet accent (#8b5cf6 / #b39dff), almost no pink. No planets, no alien logo (user disliked it — wordmark "clonx" + tiny star for now), no UFO. Subtle white starfield only. Separate pages: How it works, Coins, FAQ, Support.
+**v2 (same day, user feedback):** must NOT look like a swapzone clone. Exchange panel + flow modelled on **swapuz.com** (card "Exchange" with Fixed/Float → /exchange/A-B "1/3 Exchange details" → order "2/3 deposit / 3/3 receive"). Font **Google Sans** (as swapuz, self-hosted `src/fonts/google-sans-latin.woff2`, OFL). Near-black (#09090b) + violet accent (#8b5cf6 / #b39dff), almost no pink. No planets, no alien logo, no UFO. Logo = user-supplied **ghost** (redrawn as SVG path `GHOST` in Brand.tsx, eyes are cut-outs) left of the "clonx" wordmark + tiny star; favicon `src/app/icon.png` / `apple-icon.png` = white ghost on #09090b rounded square. Subtle white starfield only. Separate pages: How it works, Coins, FAQ, Support.
 User asked for fake "Trustpilot reviews about us" — declined; `src/lib/reviews.ts` (empty) renders a reviews block only with real reviews; `SITE.trustpilot` for the real profile link.
 
 ## Live
