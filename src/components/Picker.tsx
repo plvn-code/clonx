@@ -30,20 +30,25 @@ export default function Picker({ title, sym, net, other, onPick, onClose }: Prop
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
 
+  // parents re-render every second (rate timer) — keep the latest onClose without re-running the mount effect
+  const closeRef = useRef(onClose);
   useEffect(() => {
-    // don't pop the keyboard over the list on touch screens
+    closeRef.current = onClose;
+  }, [onClose]);
+
+  // once, on open: focus search (desktop), lock page scroll, show the current coin
+  useEffect(() => {
     if (matchMedia("(pointer: fine)").matches) input.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    // start with the current coin in view
     requestAnimationFrame(() => list.current?.querySelector<HTMLElement>(".pk-item.cur")?.scrollIntoView({ block: "center" }));
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
-  }, [onClose]);
+  }, []);
 
   const rows: Row[] = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -87,12 +92,12 @@ export default function Picker({ title, sym, net, other, onPick, onClose }: Prop
   };
 
   const ui = (
-    <div className="sheet-wrap" onClick={onClose} role="presentation">
+    <div className="sheet-wrap" onClick={() => closeRef.current()} role="presentation">
       <div className="sheet" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div className="sheet-grip" aria-hidden />
         <div className="sheet-head">
           <h3>{title}</h3>
-          <button className="icon-btn" onClick={onClose} aria-label="Close">
+          <button className="icon-btn" onClick={() => closeRef.current()} aria-label="Close">
             <Icon name="close" />
           </button>
         </div>
