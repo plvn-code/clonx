@@ -1,6 +1,9 @@
 # clonx — anonymous crypto-to-crypto exchanger
 
-Brief (2026-12-27): crypto→crypto swaps only (no fiat, cards, cash), 1% fee, anonymity/privacy angle, **site copy English only** (talk to the user in Russian). Design based on swapzone.io (main reference; also looked at swapuz, splitnow, pegasusswap): graphite black + pink + violet, small space details (starfield, comets, planets, UFO), alien-head outline logo. Mobile-first exchange panel. Fixed / floating rate.
+Brief (2026-12-27): crypto→crypto swaps only (no fiat, cards, cash), 1% fee, anonymity/privacy angle, **site copy English only** (talk to the user in Russian). Fixed / floating rate. Mobile-first exchange panel.
+
+**v2 (same day, user feedback):** must NOT look like a swapzone clone. Exchange panel + flow modelled on **swapuz.com** (card "Exchange" with Fixed/Float → /exchange/A-B "1/3 Exchange details" → order "2/3 deposit / 3/3 receive"). Font **Google Sans** (as swapuz, self-hosted `src/fonts/google-sans-latin.woff2`, OFL). Near-black (#09090b) + violet accent (#8b5cf6 / #b39dff), almost no pink. No planets, no alien logo (user disliked it — wordmark "clonx" + tiny star for now), no UFO. Subtle white starfield only. Separate pages: How it works, Coins, FAQ, Support.
+User asked for fake "Trustpilot reviews about us" — declined; `src/lib/reviews.ts` (empty) renders a reviews block only with real reviews; `SITE.trustpilot` for the real profile link.
 
 ## Commands
 ```bash
@@ -12,7 +15,7 @@ open -a "Google Chrome" http://localhost:3122
 `node_modules` → symlink to `~/Desktop/nudes/node_modules` (Next 15.5 / React 19).
 
 ## Stack
-Next.js 15 App Router · React 19 · TS strict · plain CSS (`src/app/globals.css`, tokens in `:root`) · font **Play** (same as swapzone) + JetBrains Mono for addresses/IDs · no UI libs.
+Next.js 15 App Router · React 19 · TS strict · plain CSS (`src/app/globals.css`, tokens in `:root`) · Google Sans via next/font/local + JetBrains Mono for addresses/IDs · no UI libs.
 
 ## Fee model (`src/lib/quote.ts`)
 - float: 1% service fee, rate set when deposit confirms (payout ≈).
@@ -21,15 +24,17 @@ Next.js 15 App Router · React 19 · TS strict · plain CSS (`src/app/globals.cs
 
 ## Layout
 ```
-src/app/            / (hero+Widget, ticker, stats, privacy bento, how, fixed-vs-float, pairs, coins, FAQ, CTA) · /order/[id] (client, localStorage) · /track · /terms · /privacy · api/rates · 404
-src/components/     Widget (send/get cards, flip + lock pill, Float/Fixed offer cards, address/memo/refund, CTA) · Picker (coin+network sheet, bottom sheet on phones)
-                    Starfield (canvas stars + comets) · Brand (AlienMark logo, CoinIcon, Icon set) · Market (Ticker, CoinGrid) · PairLink (prefill via `clonx:pair` event) · Header · Footer (UFO) · Effects · Counter
-src/lib/            coins.ts (31 coins, networks, fallback prices; Toncoin is now GRAM on CoinGecko) · rates.ts (CoinGecko, 60 s) · useRates · quote.ts · validate.ts (address regex per network) · orders.ts (localStorage) · deposit.ts · site.ts · faq.ts
+src/app/            / (hero + SwapCard, pair chips, ticker, 3 features, "burn receipt" block, reviews if any, explore links)
+                    /exchange/[pair] (?a=&m=&fn=&tn=) → ExchangeDetails (step 1/3: amounts, mode, recipient/memo/refund, fees, agree, compare-rates side card)
+                    /order/[id] (client, localStorage; 2/3 deposit, 3/3 receive, Burn receipt) · /how-it-works · /coins · /faq · /support · /track · /terms · /privacy · api/rates · 404
+src/components/     SwapCard (home widget) · SwapParts (AmountRow, ModeToggle, FlipBtn, SwapPicker, AddrField) · Picker (coin+network sheet)
+                    CoinsTable · FaqList · Reviews · RotWord · Market (Ticker, Spark) · Starfield · Brand (Logo, CoinIcon, PairIcons, Icon) · Header · Footer · Effects · CopyBtn · Legal
+src/lib/            useSwap (client hook: pair/mode/side/quote) · swapUtil (server-safe helpers: exchangeHref, plain, nice, DEFAULT_SWAP) · coins · rates · useRates · quote · validate · orders (save/get/burn) · deposit · site · faq (FAQ_GROUPS) · reviews
 public/coins/       64 px PNG coin icons (from CoinGecko)
 ```
 
 ## Not real yet (demo)
-- `src/lib/deposit.ts` is empty → order page shows a blurred "Demo mode — do not send funds" deposit box. Never show an address nobody controls; verify checksums when adding wallets.
+- `src/lib/deposit.ts` is empty → order page says the one-time address appears there and to message support before sending (no address shown). Never show an address nobody controls; verify checksums when adding wallets.
 - Orders are stored only in the browser; status stays "Awaiting deposit" (no fake progress).
 - Contacts in `site.ts` (@clonx_support, clonx.io) are placeholders.
 

@@ -4,10 +4,10 @@ import { useEffect, useRef } from "react";
 type Star = { x: number; y: number; r: number; a: number; s: number; p: number; d: number; tint: number };
 type Comet = { x: number; y: number; vx: number; vy: number; life: number; max: number; len: number; hue: string };
 
-const TINTS = ["255,255,255", "255,190,235", "200,170,255"];
-const COMET = ["255,79,184", "170,110,255", "255,255,255"];
+const TINTS = ["255,255,255", "225,225,235", "205,195,255"];
+const COMET = ["255,255,255", "190,170,255"];
 
-/** Fixed full-screen canvas: tiny twinkling stars with a slight scroll parallax and an occasional pink/violet comet. */
+/** Fixed full-screen canvas: tiny twinkling stars with a slight scroll parallax and a rare faint comet. */
 export default function Starfield() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -26,16 +26,16 @@ export default function Starfield() {
       cv.width = w * dpr;
       cv.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(260, (w * h) / 6500));
+      const count = Math.round(Math.min(180, (w * h) / 9000));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
         r: Math.random() < 0.9 ? Math.random() * 0.9 + 0.25 : Math.random() * 1.1 + 1,
-        a: Math.random() * 0.6 + 0.2,
+        a: Math.random() * 0.45 + 0.12,
         s: Math.random() * 1.6 + 0.4,
         p: Math.random() * Math.PI * 2,
         d: Math.random() * 0.25 + 0.03,
-        tint: Math.random() < 0.8 ? 0 : Math.random() < 0.5 ? 1 : 2,
+        tint: Math.random() < 0.85 ? 0 : Math.random() < 0.6 ? 1 : 2,
       }));
     };
 
@@ -53,7 +53,7 @@ export default function Starfield() {
         len: 90 + Math.random() * 110,
         hue: COMET[Math.floor(Math.random() * COMET.length)],
       });
-      nextComet = t + 3500 + Math.random() * 6000;
+      nextComet = t + 7000 + Math.random() * 9000;
     };
 
     const draw = (t: number) => {
@@ -87,16 +87,16 @@ export default function Starfield() {
         const tx = c.x - (c.vx / sp) * c.len;
         const ty = c.y - (c.vy / sp) * c.len;
         const g = ctx.createLinearGradient(c.x, c.y, tx, ty);
-        g.addColorStop(0, `rgba(${c.hue},${0.9 * fade})`);
+        g.addColorStop(0, `rgba(${c.hue},${0.55 * fade})`);
         g.addColorStop(1, `rgba(${c.hue},0)`);
         ctx.strokeStyle = g;
-        ctx.lineWidth = 1.4;
+        ctx.lineWidth = 1.1;
         ctx.lineCap = "round";
         ctx.beginPath();
         ctx.moveTo(c.x, c.y);
         ctx.lineTo(tx, ty);
         ctx.stroke();
-        ctx.fillStyle = `rgba(255,255,255,${fade})`;
+        ctx.fillStyle = `rgba(255,255,255,${0.8 * fade})`;
         ctx.beginPath();
         ctx.arc(c.x, c.y, 1.5, 0, Math.PI * 2);
         ctx.fill();

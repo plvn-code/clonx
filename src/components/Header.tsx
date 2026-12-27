@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 import { Icon, Logo } from "./Brand";
 
 const NAV = [
-  { href: "/#swap", label: "Exchange" },
-  { href: "/#how", label: "How it works" },
-  { href: "/#rates", label: "Fixed vs Float" },
-  { href: "/#coins", label: "Coins" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/", label: "Exchange" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/coins", label: "Coins" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/support", label: "Support" },
 ];
 
 export default function Header() {
@@ -23,12 +23,12 @@ export default function Header() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-
   useEffect(() => setOpen(false), [path]);
-
   useEffect(() => {
     document.body.classList.toggle("menu-open", open);
   }, [open]);
+
+  const active = (h: string) => (h === "/" ? path === "/" || path.startsWith("/exchange") : path.startsWith(h));
 
   return (
     <header className={`hdr${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
@@ -38,18 +38,18 @@ export default function Header() {
         </Link>
         <nav className="hdr-nav" aria-label="Main">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)}>
+            <Link key={n.href} href={n.href} className={active(n.href) ? "on" : ""} aria-current={active(n.href) ? "page" : undefined}>
               {n.label}
             </Link>
           ))}
+          <Link href="/track" className="hdr-nav-track">
+            <Icon name="search" size={18} /> Track order
+          </Link>
         </nav>
         <div className="hdr-end">
           <Link href="/track" className="hdr-track">
             <Icon name="search" size={16} />
             <span>Track order</span>
-          </Link>
-          <Link href="/#swap" className="btn-grad sm hdr-cta" onClick={() => setOpen(false)}>
-            Swap now
           </Link>
           <button className="burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             <span />

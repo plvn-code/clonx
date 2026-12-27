@@ -1,50 +1,13 @@
 import { coin } from "@/lib/coins";
 
-/** Outline alien head with blinking eyes and a tiny comet on an orbit. */
-export function AlienMark({ size = 36, id = "am" }: { size?: number; id?: string }) {
-  return (
-    <svg className="alien" width={size} height={size} viewBox="0 0 48 48" aria-hidden>
-      <defs>
-        <linearGradient id={`${id}-g`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff4fb8" />
-          <stop offset="1" stopColor="#9a5cff" />
-        </linearGradient>
-        <radialGradient id={`${id}-e`} cx="0.35" cy="0.35" r="0.8">
-          <stop offset="0" stopColor="#ffd1ef" />
-          <stop offset="0.35" stopColor="#ff4fb8" />
-          <stop offset="1" stopColor="#7b3dff" />
-        </radialGradient>
-      </defs>
-      <ellipse className="alien-orbit" cx="24" cy="25" rx="22" ry="7.5" transform="rotate(-18 24 25)" fill="none" stroke={`url(#${id}-g)`} strokeWidth="0.8" strokeDasharray="1.5 2.5" opacity="0.55" />
-      <path
-        className="alien-head"
-        d="M24 5.5c9.6 0 16 6.6 16 15.4 0 9.2-8.4 17.6-16 21.6-7.6-4-16-12.4-16-21.6C8 12.1 14.4 5.5 24 5.5Z"
-        fill="rgba(12,11,16,.85)"
-        stroke={`url(#${id}-g)`}
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <g className="alien-eyes">
-        <path d="M12.6 21.2c.4-3.6 4.6-4.9 8.2-3 1 3.6-1.8 7.6-5.6 7.2-1.9-.3-2.8-2.3-2.6-4.2Z" fill={`url(#${id}-e)`} />
-        <path d="M35.4 21.2c-.4-3.6-4.6-4.9-8.2-3-1 3.6 1.8 7.6 5.6 7.2 1.9-.3 2.8-2.3 2.6-4.2Z" fill={`url(#${id}-e)`} />
-        <circle cx="15.4" cy="20.6" r="1" fill="#fff" opacity=".9" />
-        <circle cx="32.6" cy="20.6" r="1" fill="#fff" opacity=".9" />
-      </g>
-      <path d="M22 33.2q2 1 4 0" fill="none" stroke={`url(#${id}-g)`} strokeWidth="1.4" strokeLinecap="round" />
-      <circle className="alien-comet" r="1.6" fill="#fff">
-        <animateMotion dur="6s" repeatCount="indefinite" path="M3.08 31.8a22 7.5 -18 1 0 41.84 -13.6a22 7.5 -18 1 0 -41.84 13.6" />
-      </circle>
-    </svg>
-  );
-}
-
+/** Wordmark: "clonx" with a tiny four-point star over the x. */
 export function Logo() {
   return (
     <span className="logo">
-      <AlienMark />
-      <span className="logo-word">
-        clon<b>x</b>
-      </span>
+      clon<span className="logo-x">x</span>
+      <svg className="logo-star" width="10" height="10" viewBox="0 0 10 10" aria-hidden>
+        <path d="M5 0c.4 2.6 1.4 3.6 5 5-3.6 1.4-4.6 2.4-5 5-.4-2.6-1.4-3.6-5-5 3.6-1.4 4.6-2.4 5-5Z" />
+      </svg>
     </span>
   );
 }
@@ -75,11 +38,17 @@ export function PairIcons({ a, b, size = 28 }: { a: string; b: string; size?: nu
   );
 }
 
-type IconName = "swap" | "lock" | "unlock" | "chev" | "search" | "close" | "paste" | "check" | "copy" | "arrow" | "info" | "shield" | "eye-off" | "bolt" | "ghost" | "coins" | "clock" | "tg" | "plus" | "alert" | "refresh";
+type IconName = "headset" | "mail" | "trash" | "star" | "book" | "list" | "swap" | "lock" | "unlock" | "chev" | "search" | "close" | "paste" | "check" | "copy" | "arrow" | "info" | "shield" | "eye-off" | "bolt" | "ghost" | "coins" | "clock" | "tg" | "plus" | "alert" | "refresh";
 
 export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const p = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
   switch (name) {
+    case "headset": return <svg {...p}><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="13" width="4" height="6" rx="1.5" /><rect x="17" y="13" width="4" height="6" rx="1.5" /><path d="M19 19c0 1.5-2 2.5-5 2.5" /></svg>;
+    case "mail": return <svg {...p}><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg>;
+    case "trash": return <svg {...p}><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5M14 11v5" /></svg>;
+    case "star": return <svg {...p}><path d="m12 3 2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1-4.4-4.3 6.1-.8L12 3Z" /></svg>;
+    case "book": return <svg {...p}><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" /><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" /></svg>;
+    case "list": return <svg {...p}><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" /></svg>;
     case "swap": return <svg {...p}><path d="M7 4v16M7 4 3.5 7.5M7 4l3.5 3.5M17 20V4m0 16-3.5-3.5M17 20l3.5-3.5" /></svg>;
     case "lock": return <svg {...p}><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>;
     case "unlock": return <svg {...p}><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 7.6-1.7" /></svg>;

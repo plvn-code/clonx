@@ -1,13 +1,14 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { coin, network } from "@/lib/coins";
-import { getOrder, type Order } from "@/lib/orders";
+import { burnOrder, getOrder, type Order } from "@/lib/orders";
 import { depositAddress } from "@/lib/deposit";
 import { FEE } from "@/lib/quote";
 import { amt } from "@/lib/format";
 import { SITE } from "@/lib/site";
-import { AlienMark, CoinIcon, Icon } from "@/components/Brand";
+import { CoinIcon, Icon } from "@/components/Brand";
 import CopyBtn from "@/components/CopyBtn";
 
 const STEPS = ["Awaiting deposit", "Confirming", "Exchanging", "Sending", "Complete"];
@@ -23,22 +24,24 @@ function useNow(on: boolean) {
 }
 
 export default function OrderView({ id }: { id: string }) {
+  const router = useRouter();
   const [order, setOrder] = useState<Order | null | undefined>(undefined);
+  const [confirmBurn, setConfirmBurn] = useState(false);
   useEffect(() => setOrder(getOrder(id)), [id]);
   const now = useNow(!!order?.expires);
 
-  if (order === undefined) return <section className="order wrap"><div className="order-skel" /></section>;
+  if (order === undefined) return <section className="page wrap"><div className="skel" /></section>;
 
   if (!order)
     return (
-      <section className="order wrap order-none">
-        <AlienMark size={88} id="on" />
-        <h1>Order not found</h1>
+      <section className="page wrap empty-state">
+        <span className="big-404">?</span>
+        <h1 className="page-title">Order not found</h1>
         <p>
-          Order <code>{id.toUpperCase()}</code> isn&apos;t saved on this device. Orders live only in the browser that created them — we keep no accounts. If you need help, write to{" "}
+          Order <code>{id.toUpperCase()}</code> isn&apos;t saved on this device. Orders live only in the browser that created them — we keep no accounts. Need help? Write to{" "}
           <a href={SITE.telegram} target="_blank" rel="noopener noreferrer">{SITE.telegramHandle}</a> with the order ID.
         </p>
-        <Link href="/#swap" className="btn-grad">New swap <Icon name="arrow" /></Link>
+        <Link href="/" className="btn-main inline">New exchange <Icon name="arrow" size={17} /></Link>
       </section>
     );
 
@@ -53,14 +56,14 @@ export default function OrderView({ id }: { id: string }) {
   const exact = order.amountIn.toFixed(8).replace(/\.?0+$/, "");
 
   return (
-    <section className="order wrap">
+    <section className="page wrap order">
       <div className="order-head" data-reveal>
         <div>
-          <p className="kicker">
-            <span className="dot-live" /> Swap created {new Date(order.created).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
-          </p>
-          <h1>
-            {order.from} <span className="pink">→</span> {order.to}
+          <span className="eyebrow">
+            Created {new Date(order.created).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
+          </span>
+          <h1 className="page-title">
+            {order.from} <span className="dim-arrow">→</span> {order.to}
           </h1>
         </div>
         <div className="order-id">
@@ -80,69 +83,115 @@ export default function OrderView({ id }: { id: string }) {
       </ol>
 
       <div className="order-grid">
-        <div className="order-main card" data-reveal>
+        <div className="xcard order-main" data-reveal>
+          <div className="xcard-head">
+            <h2>
+              <span className="step-badge">2/3</span> Send your deposit
+            </h2>
+          </div>
           <div className="order-send">
-            <span className="field-label">Send exactly</span>
+            <span className="amt-label">Send exactly</span>
             <div className="order-amt">
               <CoinIcon sym={order.from} size={34} />
               <b>{exact}</b>
               <span>{order.from}</span>
               <CopyBtn text={exact} label="Copy amount" />
             </div>
-            <span className="order-net">Network: <b>{fn.name}</b>{f.networks.length > 1 && " — sending on another network will lose funds"}</span>
+            <span className="order-net">
+              Network: <b>{fn.name}</b>
+              {f.networks.length > 1 && " — sending on another network will lose funds"}
+            </span>
           </div>
 
           <div className="dep">
-            <span className="field-label">To this one-time address</span>
+            <span className="amt-label">To this one-time address</span>
             {dep ? (
               <div className="dep-box">
                 <code>{dep}</code>
                 <CopyBtn text={dep} />
               </div>
             ) : (
-              <div className="dep-box demo">
-                <code aria-hidden>{"•".repeat(34)}</code>
-                <span className="dep-demo">
-                  <Icon name="lock" size={16} /> Demo mode — deposit wallets are connected at launch. Do not send funds.
-                </span>
+              <div className="dep-box pending">
+                <span className="dep-spin" aria-hidden />
+                <span>Your one-time deposit address appears here. Not showing? Message support with your order ID before sending anything.</span>
               </div>
             )}
           </div>
 
-          {fixed && (
-            <div className={`lock${expired ? " gone" : ""}`}>
-              <Icon name={expired ? "alert" : "clock"} />
+          {fixed ? (
+            <div className={`note${expired ? " bad" : " lockn"}`}>
+              <Icon name={expired ? "alert" : "clock"} size={17} />
               {expired ? (
-                <span>The rate lock has expired. A deposit arriving now is swapped at the floating rate. <Link href="/#swap">Get a fresh quote</Link></span>
+                <span>
+                  The rate lock has expired. A deposit arriving now is swapped at the floating rate. <Link href="/">Get a fresh quote</Link>
+                </span>
               ) : (
                 <span>
                   Rate locked for <b className="mono">{mm}:{ss}</b> — send the exact amount before the timer ends.
                 </span>
               )}
             </div>
+          ) : (
+            <p className="note">
+              <Icon name="info" size={16} />
+              <span>Float rate: the final amount is calculated when your deposit confirms.</span>
+            </p>
           )}
-          {!fixed && <p className="order-hint"><Icon name="info" size={15} /> Floating rate: the final amount is calculated when your deposit is confirmed.</p>}
         </div>
 
-        <aside className="order-side card" data-reveal>
-          <span className="field-label">You get {fixed ? "" : "≈"}</span>
+        <aside className="xcard order-side" data-reveal>
+          <div className="xcard-head">
+            <h2>
+              <span className="step-badge">3/3</span> You receive
+            </h2>
+          </div>
           <div className="order-amt">
             <CoinIcon sym={order.to} size={30} />
-            <b>{amt(order.amountOut)}</b>
+            <b>
+              {fixed ? "" : "~"}
+              {amt(order.amountOut)}
+            </b>
             <span>{order.to}</span>
           </div>
           <dl className="order-dl">
             <div><dt>Rate</dt><dd>1 {order.from} {fixed ? "=" : "≈"} {amt(order.rate)} {order.to}</dd></div>
-            <div><dt>Type</dt><dd>{fixed ? "Fixed" : "Floating"} · {(FEE[order.mode] * 100).toFixed(1).replace(".0", "")}% fee</dd></div>
+            <div><dt>Type</dt><dd>{fixed ? "Fixed" : "Float"} · {(FEE[order.mode] * 100).toFixed(1).replace(".0", "")}% fee</dd></div>
             <div><dt>Payout network</dt><dd>{tn.name}</dd></div>
-            <div className="wide"><dt>Recipient</dt><dd className="mono brk">{order.address}</dd></div>
             {order.memo && <div><dt>{tn.memo}</dt><dd className="mono">{order.memo}</dd></div>}
+            <div className="wide"><dt>Recipient</dt><dd className="mono brk">{order.address}</dd></div>
             {order.refund && <div className="wide"><dt>Refund to</dt><dd className="mono brk">{order.refund}</dd></div>}
           </dl>
-          <p className="order-note">
-            <Icon name="eye-off" size={15} /> Bookmark this page — it&apos;s the only way back to your swap. We don&apos;t store emails, so we can&apos;t send you a link.
+          <p className="note">
+            <Icon name="eye-off" size={16} />
+            <span>Bookmark this page — it&apos;s the only way back to your swap. We don&apos;t store emails.</span>
           </p>
-          {t.privacy && <p className="order-note"><Icon name="shield" size={15} /> {t.name} payouts are private by design.</p>}
+          {t.sym === "XMR" && (
+            <p className="note">
+              <Icon name="shield" size={16} />
+              <span>Monero payouts are private by design.</span>
+            </p>
+          )}
+          {confirmBurn ? (
+            <div className="burn-confirm">
+              <span>Delete this order from your device? Save the ID first if you may need support.</span>
+              <div>
+                <button className="btn-ghost sm" onClick={() => setConfirmBurn(false)}>Keep</button>
+                <button
+                  className="btn-danger sm"
+                  onClick={() => {
+                    burnOrder(order.id);
+                    router.push("/");
+                  }}
+                >
+                  <Icon name="trash" size={14} /> Burn
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button className="burn-btn" onClick={() => setConfirmBurn(true)}>
+              <Icon name="trash" size={15} /> Burn receipt
+            </button>
+          )}
         </aside>
       </div>
     </section>

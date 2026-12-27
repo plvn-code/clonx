@@ -40,6 +40,16 @@ export function saveOrder(o: Order) {
   }
 }
 
+export function burnOrder(id: string) {
+  try {
+    const m = all();
+    delete m[id];
+    localStorage.setItem(KEY, JSON.stringify(m));
+  } catch {
+    /* nothing stored */
+  }
+}
+
 export const getOrder = (id: string): Order | null => all()[id.toUpperCase()] ?? null;
 
 export const listOrders = (): Order[] => Object.values(all()).sort((a, b) => b.created - a.created);

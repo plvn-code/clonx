@@ -5,4 +5,6 @@ export const SITE = {
   telegram: "https://t.me/clonx_support",
   telegramHandle: "@clonx_support",
   email: "support@clonx.io",
+  /** Public Trustpilot profile URL, once it exists. */
+  trustpilot: "",
 };

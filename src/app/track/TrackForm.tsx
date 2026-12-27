@@ -6,7 +6,7 @@ import { listOrders, type Order } from "@/lib/orders";
 import { amt } from "@/lib/format";
 import { Icon, PairIcons } from "@/components/Brand";
 
-export default function TrackForm() {
+export default function TrackForm({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
   const [id, setId] = useState("");
   const [mine, setMine] = useState<Order[]>([]);
@@ -16,7 +16,6 @@ export default function TrackForm() {
     <>
       <form
         className="track-form"
-        data-reveal
         onSubmit={(e) => {
           e.preventDefault();
           if (clean.length >= 6) router.push(`/order/${clean}`);
@@ -26,13 +25,13 @@ export default function TrackForm() {
           <Icon name="search" />
           <input value={id} onChange={(e) => setId(e.target.value)} placeholder="Order ID, e.g. 7KQ2M9XHTP" autoComplete="off" spellCheck={false} aria-label="Order ID" />
         </label>
-        <button className="cta" disabled={clean.length < 6}>
+        <button className="btn-main" disabled={clean.length < 6}>
           <span>Track</span>
           <Icon name="arrow" />
         </button>
       </form>
-      {mine.length > 0 && (
-        <div className="mine" data-reveal>
+      {!compact && mine.length > 0 && (
+        <div className="mine">
           <h2>Swaps on this device</h2>
           {mine.map((o) => (
             <Link key={o.id} href={`/order/${o.id}`} className="mine-row spot">
