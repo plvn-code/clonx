@@ -1,4 +1,5 @@
-import { GhostMark, Icon } from "./Brand";
+import { CoinIcon, GhostMark, Icon } from "./Brand";
+import SpeedTimer from "./SpeedTimer";
 
 function PrivacyScreen({ back = false }: { back?: boolean }) {
   return (
@@ -22,34 +23,70 @@ function PrivacyScreen({ back = false }: { back?: boolean }) {
   );
 }
 
-function SpeedScreen() {
+const STEPS = ["Deposit received", "Confirmed", "Swapping", "Sent to wallet"];
+
+function SpeedScreen({ live = false }: { live?: boolean }) {
   return (
     <div className="ph-screen speed">
-      <div className="ph-top">
-        <span className="ph-ava">
-          <Icon name="bolt" size={13} />
+      <div className="ph-pair">
+        <CoinIcon sym="BTC" size={24} />
+        <span className="ph-route">
+          <i />
         </span>
-        <i className="bar w60" />
+        <CoinIcon sym="XMR" size={24} />
       </div>
-      <i className="ph-rule" />
+      <div className="ph-clock-wrap">
+        {live ? <SpeedTimer /> : <span className="ph-clock">2:14</span>}
+        <small>swap time</small>
+      </div>
       <ul className="ph-steps">
-        {[0, 1, 2, 3].map((k) => (
-          <li key={k} style={{ ["--k" as string]: k }}>
+        {STEPS.map((t, k) => (
+          <li key={t} style={{ ["--k" as string]: k }}>
             <span className="ph-check">
               <Icon name="check" size={10} />
             </span>
-            <i className={`bar ${k % 2 ? "w50" : "w70"}`} />
+            <span className="ph-step-t">{t}</span>
           </li>
         ))}
       </ul>
       <div className="ph-timer">
         <i />
       </div>
-      <div className="ph-grid">
-        <i />
-        <i />
-        <i />
-        <i />
+      <div className="ph-done">
+        <Icon name="bolt" size={12} /> Completed
+      </div>
+    </div>
+  );
+}
+
+const ORBIT = ["BTC", "ETH", "USDT", "SOL", "XMR", "LTC"];
+const STARS = [
+  [8, 14, 0], [22, 70, 1.2], [36, 22, 0.6], [64, 12, 2], [80, 30, 0.3], [90, 76, 1.6], [12, 88, 2.4], [55, 90, 0.9], [72, 58, 1.9], [30, 48, 2.8],
+];
+
+function SpeedStage() {
+  return (
+    <div className="show-stage" aria-hidden>
+      <div className="show-glow" />
+      {STARS.map(([x, y, d], i) => (
+        <i key={i} className="st-star" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s` }} />
+      ))}
+      <i className="st-comet" />
+      <div className="orbit">
+        <svg className="orbit-ring" viewBox="0 0 460 160">
+          <ellipse cx="230" cy="80" rx="230" ry="70" transform="rotate(-14 230 80)" />
+        </svg>
+        {ORBIT.map((c, k) => (
+          <span key={c} className="orbit-coin" style={{ animationDelay: `${(-k * 16) / ORBIT.length}s` }}>
+            <CoinIcon sym={c} size={30} />
+          </span>
+        ))}
+      </div>
+      <div className="phone back">
+        <SpeedScreen />
+      </div>
+      <div className="phone front">
+        <SpeedScreen live />
       </div>
     </div>
   );
@@ -80,16 +117,8 @@ export default function Showcase() {
               <p>No account, no email, no logs. Your coins move — your identity stays out of it.</p>
             </div>
           </article>
-          <article className="show-card blue" data-reveal style={{ ["--d" as string]: "100ms" }}>
-            <div className="show-stage" aria-hidden>
-              <div className="show-glow" />
-              <div className="phone back">
-                <SpeedScreen />
-              </div>
-              <div className="phone front">
-                <SpeedScreen />
-              </div>
-            </div>
+          <article className="show-card violet speedc" data-reveal style={{ ["--d" as string]: "100ms" }}>
+            <SpeedStage />
             <div className="show-copy">
               <h3>Done in 2–15 minutes</h3>
               <p>Most swaps land before your coffee cools. Fast networks like Solana, Tron or TON take about two minutes.</p>
