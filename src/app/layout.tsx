@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { getRates } from "@/lib/rates";
 import { RatesProvider } from "@/lib/useRates";
@@ -11,7 +10,7 @@ import Effects from "@/components/Effects";
 import "./globals.css";
 
 const sans = localFont({ src: "../fonts/google-sans-latin.woff2", weight: "400 700", variable: "--f-sans", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--f-mono", display: "swap" });
+const mono = localFont({ src: "../fonts/jetbrains-mono-latin.woff2", weight: "400 500", variable: "--f-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
