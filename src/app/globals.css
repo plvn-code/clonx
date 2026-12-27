@@ -3613,6 +3613,29 @@ a.sup-card:hover .sup-go {
 .ab-orb svg {
   filter: drop-shadow(0 0 16px rgba(179, 157, 255, 0.6));
 }
+.padlock {
+  overflow: visible;
+}
+.padlock-shackle {
+  animation: shackle 4.5s var(--ease) infinite;
+}
+@keyframes shackle {
+  0%,
+  62%,
+  100% {
+    transform: translateY(0);
+  }
+  70%,
+  80% {
+    transform: translateY(-7px);
+  }
+  86% {
+    transform: translateY(1px);
+  }
+}
+.ab-row:hover .padlock-shackle {
+  animation-duration: 1.4s;
+}
 .ab-chip {
   position: absolute;
   z-index: 2;
@@ -4174,6 +4197,10 @@ a.sup-card:hover .sup-go {
   .ab-orb {
     width: 108px;
     height: 108px;
+  }
+  .padlock {
+    width: 54px;
+    height: 61px;
   }
   .ab-chip {
     font-size: 12px;

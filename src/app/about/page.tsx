@@ -10,12 +10,26 @@ export const metadata: Metadata = {
 
 const ORBIT = ["BTC", "XMR", "ETH", "USDT", "SOL", "LTC"];
 
-function Art({ icon, chips, ghost = false }: { icon: "eye-off" | "bolt" | "headset"; chips: string[]; ghost?: boolean }) {
+/** Solid padlock with a keyhole cut-out; the shackle clicks shut now and then. */
+function Padlock() {
+  return (
+    <svg className="padlock" width="66" height="74" viewBox="0 0 66 74">
+      <path className="padlock-shackle" d="M17 34V22a16 16 0 0 1 32 0v12" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
+      <path
+        fill="#fff"
+        fillRule="evenodd"
+        d="M10 30h46a6 6 0 0 1 6 6v28a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8V36a6 6 0 0 1 6-6Zm23 13a6 6 0 0 0-3 11.2V60a3 3 0 0 0 6 0v-5.8A6 6 0 0 0 33 43Z"
+      />
+    </svg>
+  );
+}
+
+function Art({ icon, chips, lock = false }: { icon: "eye-off" | "bolt" | "headset"; chips: string[]; lock?: boolean }) {
   return (
     <div className="ab-art" aria-hidden>
       <i className="ab-ring r1" />
       <i className="ab-ring r2" />
-      <span className="ab-orb">{ghost ? <GhostMark size={64} /> : <Icon name={icon} size={56} />}</span>
+      <span className="ab-orb">{lock ? <Padlock /> : <Icon name={icon} size={56} />}</span>
       {chips.map((c, k) => (
         <span key={c} className={`ab-chip c${k}`}>
           {c}
@@ -107,7 +121,7 @@ export default function Page() {
               can break the on-chain link whenever you need to.
             </p>
           </div>
-          <Art icon="eye-off" ghost chips={["No KYC", "No logs", "No email"]} />
+          <Art icon="eye-off" lock chips={["No KYC", "No logs", "No email"]} />
         </div>
 
         <div className="ab-row rev" data-reveal>
