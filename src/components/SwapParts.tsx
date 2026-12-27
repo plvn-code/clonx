@@ -96,6 +96,7 @@ export function SwapPicker({ swap, which, onClose }: { swap: Swap; which: "from"
       title={which === "from" ? "You send" : "You get"}
       sym={which === "from" ? swap.from : swap.to}
       net={which === "from" ? swap.fromNet : swap.toNet}
+      other={which === "from" ? { sym: swap.to, net: swap.toNet, label: "You get" } : { sym: swap.from, net: swap.fromNet, label: "You send" }}
       onPick={(s, n) => {
         swap.pick(which, s, n);
         onClose();
